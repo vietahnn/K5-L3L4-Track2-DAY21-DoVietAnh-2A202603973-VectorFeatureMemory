@@ -1,0 +1,5 @@
+ts,team,engine,build,params
+2026-12-07 19:52:45,hv2A202603973,pg-hnsw,,ef_search=40
+2026-12-07 20:08:31,hv2A202603973,pg-hnsw,,ef_search=20
+2026-12-07 20:52:41,hv2A202603973,qd-int8,,ef=64
+2026-12-07 22:29:49,hv2A202603973,qd-int8,,ef=32

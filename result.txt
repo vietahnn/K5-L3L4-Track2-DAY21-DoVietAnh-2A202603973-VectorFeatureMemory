@@ -1,0 +1,118 @@
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py sweep --engine pg-hnsw
+         param recall@10  p50(1c)  p99(1c)   QPS(c=8)   p99(c)
+  ef_search=10    0.8211     8.32   110.54     1800.2    13.26
+  ef_search=20    0.9063     2.33     6.02     1667.1    13.40
+  ef_search=40    0.9536     2.80     5.12     1142.2    19.18
+  ef_search=80    0.9775     3.68     6.83      898.8    19.98
+ ef_search=160    0.9900     5.25    19.04      543.0    33.99
+ ef_search=320    0.9947     8.44    22.21      316.8    65.16
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py build --engine pg-vchordrq
+build pg-vchordrq (mặc định) ...
+{
+  "load_s": 0.0,
+  "build_s": 28.7,
+  "plan_uses_index": true,
+  "table_mb": 380.8,
+  "index_mb": 394.4,
+  "live_rows": 95000,
+  "dead_rows": 0,
+  "mem_mb": 881.8
+}
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py sweep --engine pg-vchordrq
+         param recall@10  p50(1c)  p99(1c)   QPS(c=8)   p99(c)
+      probes=1    0.4989     5.16    25.65     1943.1    15.05
+      probes=3    0.7337     2.30     4.51     1706.5    14.95
+      probes=5    0.8201     3.20    15.21     1251.5    18.90
+     probes=10    0.9030     4.96    59.21      188.1   283.39
+     probes=20    0.9534     6.57    38.78      354.0   115.15
+     probes=40    0.9820     9.06    52.63       62.8   975.33
+     probes=80    0.9950     7.84    29.48      238.4   115.93
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py build --engine pg-halfvec
+build pg-halfvec (mặc định) ...
+{
+  "load_s": 0.0,
+  "build_s": 95.2,
+  "plan_uses_index": true,
+  "table_mb": 380.8,
+  "index_mb": 185.6,
+  "live_rows": 95000,
+  "dead_rows": 0,
+  "mem_mb": 891.3
+}
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py sweep --engine pg-halfvec
+         param recall@10  p50(1c)  p99(1c)   QPS(c=8)   p99(c)
+  ef_search=10    0.8276     4.52    25.40     1545.4    21.31
+  ef_search=20    0.9056     2.66     9.15     1126.5    23.07
+  ef_search=40    0.9538     2.83     6.52     1193.8    20.10
+  ef_search=80    0.9757     3.60     7.61      905.5    22.82
+ ef_search=160    0.9877     5.24    15.13      540.5    39.22
+ ef_search=320    0.9924     7.75    18.64      328.8    53.63
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory>  python lab.py build --engine qd-int8
+build qd-int8 (mặc định) ...
+{
+  "load_s": 40.1,
+  "build_s": 24.3,
+  "disk_mb": 755.0,
+  "live_rows": 95000,
+  "indexed": 95000,
+  "segments": 2,
+  "status": "green",
+  "mem_mb": 469.5
+}
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py sweep --engine qd-int8
+         param recall@10  p50(1c)  p99(1c)   QPS(c=8)   p99(c)
+         ef=16    0.8553     8.30   115.06      554.4    35.74
+         ef=32    0.9040     3.21     8.81      745.9    20.51
+         ef=64    0.9493     3.01     5.69      958.5    15.60
+        ef=128    0.9723     3.24     5.56      874.0    21.15
+        ef=256    0.9836     3.72    10.06      795.5    22.25
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py sweep --engine qd-int8 --values 64
+         param recall@10  p50(1c)  p99(1c)   QPS(c=8)   p99(c)
+         ef=64    0.9493     4.30    15.72      934.1    20.60
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory>  python lab.py sweep --engine qd-int8 --values 64
+         param recall@10  p50(1c)  p99(1c)   QPS(c=8)   p99(c)
+         ef=64    0.9493     3.08     8.56      848.1    24.22
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py plot
+saved C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory\results\pareto.png
+saved C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory\results\ramp.png
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py fraud --index hnsw --opt m=16,ef_construction=64
+memory=70119 rows (step <= 327), queries=9526 (4526 fraud), k=10, load_s=0.0, build={'build_s': 13.0, 'index_mb': 22.9}
+               setting  fill  recall catch@1%   prec    AUC  p50ms  p99ms
+      hnsw.ef_search=5  0.50  0.4708   0.8604  0.338 0.9605   1.13   2.88
+     hnsw.ef_search=10  1.00  0.9240   0.8599  0.338 0.9713   1.03   3.03
+     hnsw.ef_search=20  1.00  0.9316   0.8721  0.341 0.9731   1.05   2.58
+     hnsw.ef_search=40  1.00  0.9382   0.8774  0.342 0.9747   1.13   2.84
+    hnsw.ef_search=100  1.00  0.9442   0.8820  0.344 0.9756   1.44   3.69
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py fraud --index hnsw --opt m=4,ef_construction=16  --values 5,10,20,40                   
+memory=70119 rows (step <= 327), queries=9526 (4526 fraud), k=10, load_s=0.0, build={'build_s': 3.32, 'index_mb': 13.0}
+               setting  fill  recall catch@1%   prec    AUC  p50ms  p99ms
+      hnsw.ef_search=5  0.50  0.4289   0.8546  0.336 0.9552   0.94   2.38
+     hnsw.ef_search=10  1.00  0.7723   0.8637  0.339 0.9676   0.95   2.41
+     hnsw.ef_search=20  1.00  0.7860   0.8674  0.340 0.9703   1.03   3.38
+     hnsw.ef_search=40  1.00  0.8011   0.8721  0.341 0.9715   0.98   2.68
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory>  python lab.py fraud --index ivfflat --opt lists=265
+memory=70119 rows (step <= 327), queries=9526 (4526 fraud), k=10, load_s=0.0, build={'build_s': 1.34, 'index_mb': 5.1}
+               setting  fill  recall catch@1%   prec    AUC  p50ms  p99ms
+      ivfflat.probes=1  1.00  0.8811   0.8889  0.345 0.9782   0.99   2.58
+      ivfflat.probes=2  1.00  0.9776   0.8893  0.345 0.9790   1.03   3.02
+      ivfflat.probes=4  1.00  0.9985   0.8915  0.346 0.9796   1.23   2.84
+      ivfflat.probes=8  1.00  0.9999   0.8915  0.346 0.9796   1.58   3.79
+     ivfflat.probes=32  1.00  1.0000   0.8915  0.346 0.9796   3.45   6.74
+
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory>  python lab.py fraud --index ivfflat --opt lists=265
+memory=70119 rows (step <= 327), queries=9526 (4526 fraud), k=10, load_s=0.0, build={'build_s': 1.34, 'index_mb': 5.1}
+               setting  fill  recall catch@1%   prec    AUC  p50ms  p99ms
+      ivfflat.probes=1  1.00  0.8811   0.8889  0.345 0.9782   0.99   2.58
+      ivfflat.probes=2  1.00  0.9776   0.8893  0.345 0.9790   1.03   3.02
+      ivfflat.probes=4  1.00  0.9985   0.8915  0.346 0.9796   1.23   2.84
+      ivfflat.probes=8  1.00  0.9999   0.8915  0.346 0.9796   1.58   3.79
+     ivfflat.probes=32  1.00  1.0000   0.8915  0.346 0.9796   3.45   6.74
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory> python lab.py fraud --index hnsw --opt m=16,ef_construction=64
+memory=70119 rows (step <= 327), queries=9526 (4526 fraud), k=10, load_s=0.0, build={'build_s': 12.67, 'index_mb': 22.9}
+               setting  fill  recall catch@1%   prec    AUC  p50ms  p99ms
+      hnsw.ef_search=5  0.50  0.4718   0.8414  0.333 0.9601   1.01   2.24
+     hnsw.ef_search=10  1.00  0.9379   0.8513  0.336 0.9741   1.00   2.52
+     hnsw.ef_search=20  1.00  0.9466   0.8608  0.338 0.9751   1.02   2.65
+     hnsw.ef_search=40  1.00  0.9548   0.8749  0.342 0.9763   1.08   2.59
+    hnsw.ef_search=100  1.00  0.9640   0.8889  0.345 0.9792   1.26   2.99
+(.venv) PS C:\Users\dovie\OneDrive\Desktop\AI20K\K5-L3L4-Track2-DAY21-DoVietAnh-2A202603973-VectorFeatureMemory>      
